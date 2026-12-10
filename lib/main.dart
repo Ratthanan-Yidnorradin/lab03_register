@@ -45,6 +45,26 @@ void dispose() {
   super.dispose();
 }
 
+
+void _register() {
+  if (!_formKey.currentState!.validate()) return;
+
+  final name = _name.text.trim();
+  final id = _id.text.trim();
+
+  setState(() => _count++);
+
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text('Registered: $name ($id)'),
+    ),
+  );
+
+  for (final c in [_name, _id, _email, _year]) {
+    c.clear();
+  }
+}
+
   @override
   Widget build(BuildContext context) {
     // TODO(Step 3): Change the title to 'Lab L3 · ' + your student ID.
@@ -105,7 +125,7 @@ void dispose() {
             const SizedBox(height: 16),
 
             FilledButton(
-              onPressed: () => _formKey.currentState!.validate(),
+              onPressed: _register,
               child: const Text('Register'),
             ),
 
